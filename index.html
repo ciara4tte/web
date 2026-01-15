@@ -1,0 +1,569 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ciara Devyn Hottle | Freelance Web Developer & Digital Studio</title>
+<meta name="description" content="Independent freelance web developer creating modern websites, service pages, and digital presence solutions for individuals and small businesses.">
+
+<style>
+  :root{
+    --bg:#fff6fb;
+    --ink:#1b1b22;
+    --muted:#5b5b6a;
+    --paper:#ffffff;
+    --line:#eee3ef;
+    --accent:#ff4d8d;
+    --accent2:#6d5efc;
+    --accent3:#22c55e;
+    --shadow: 0 18px 45px rgba(27,27,34,.10);
+    --radius: 22px;
+  }
+
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    color:var(--ink);
+    line-height:1.9;
+    background:
+      radial-gradient(900px 520px at 10% -10%, rgba(255,77,141,.18), transparent 60%),
+      radial-gradient(900px 520px at 90% 0%, rgba(109,94,252,.14), transparent 60%),
+      radial-gradient(900px 520px at 50% 110%, rgba(34,197,94,.10), transparent 60%),
+      var(--bg);
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:1200px; margin:0 auto; padding:0 22px; }
+
+  /* Top nav */
+  .nav{
+    position:sticky; top:0; z-index:20;
+    backdrop-filter: blur(12px);
+    background: rgba(255,246,251,.70);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:16px; flex-wrap:wrap;
+    padding:14px 0;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-weight:900;
+    letter-spacing:-.2px;
+  }
+  .spark{
+    width:14px; height:14px;
+    border-radius:6px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    box-shadow: 0 0 0 4px rgba(255,77,141,.10);
+  }
+  .links{
+    display:flex; gap:12px; flex-wrap:wrap;
+    font-size:14px;
+    color:var(--muted);
+  }
+  .links a{
+    padding:8px 10px;
+    border-radius:999px;
+    border:1px solid transparent;
+    background: rgba(255,255,255,.50);
+  }
+  .links a:hover{
+    border-color: var(--line);
+    background: rgba(255,255,255,.85);
+    color: var(--ink);
+  }
+
+  /* Hero */
+  header{
+    padding:68px 0 38px;
+  }
+  .hero{
+    display:grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap:18px;
+    align-items:stretch;
+  }
+  .panel{
+    background: rgba(255,255,255,.82);
+    border:1px solid rgba(255,255,255,.85);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding:28px;
+    position:relative;
+    overflow:hidden;
+  }
+  .panel:before{
+    content:"";
+    position:absolute; inset:-2px;
+    background:
+      radial-gradient(520px 280px at 15% 20%, rgba(255,77,141,.16), transparent 60%),
+      radial-gradient(520px 280px at 88% 20%, rgba(109,94,252,.12), transparent 60%),
+      radial-gradient(520px 280px at 50% 110%, rgba(34,197,94,.08), transparent 60%);
+    pointer-events:none;
+  }
+  .panel > *{ position:relative; }
+
+  .kicker{
+    display:inline-flex; gap:10px; align-items:center;
+    padding:8px 12px;
+    border-radius:999px;
+    border:1px solid rgba(27,27,34,.10);
+    background: rgba(255,255,255,.86);
+    font-size:13px;
+    color: var(--muted);
+  }
+  h1{
+    margin:16px 0 10px;
+    font-size:56px;
+    letter-spacing:-1px;
+    line-height:1.05;
+  }
+  .lead{
+    margin:0;
+    font-size:16px;
+    color: var(--muted);
+    max-width:72ch;
+  }
+  .cta{
+    display:flex; gap:12px; flex-wrap:wrap;
+    margin-top:18px;
+  }
+  .btn{
+    display:inline-block;
+    padding:12px 16px;
+    border-radius:14px;
+    border:1px solid rgba(27,27,34,.10);
+    background: rgba(255,255,255,.9);
+    font-weight:800;
+    font-size:14px;
+  }
+  .btn.primary{
+    border:none;
+    color:#fff;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+  }
+
+  .hero-photo{
+    padding:0;
+    overflow:hidden;
+  }
+  .photo{
+    height:270px;
+    background:
+      linear-gradient(rgba(27,27,34,.12), rgba(27,27,34,.18)),
+      url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f") center/cover no-repeat;
+  }
+  .photo-body{ padding:22px 24px 24px; }
+  .photo-body h2{
+    margin:0 0 10px;
+    font-size:18px;
+    letter-spacing:-.2px;
+  }
+  .photo-body p{
+    margin:0;
+    color: var(--muted);
+    font-size:14px;
+    line-height:1.85;
+  }
+
+  /* Sections */
+  section{ padding:56px 0; }
+  .head{
+    display:flex; align-items:flex-end; justify-content:space-between;
+    gap:16px; flex-wrap:wrap;
+    margin-bottom:16px;
+  }
+  .head h2{
+    margin:0;
+    font-size:30px;
+    letter-spacing:-.3px;
+  }
+  .head p{
+    margin:0;
+    color: var(--muted);
+    font-size:14px;
+    max-width:76ch;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap:16px;
+  }
+  .card{
+    background: rgba(255,255,255,.86);
+    border:1px solid rgba(27,27,34,.10);
+    border-radius: var(--radius);
+    box-shadow: 0 14px 35px rgba(27,27,34,.08);
+    padding:22px;
+  }
+  .tag{
+    display:inline-block;
+    font-size:12px;
+    padding:6px 10px;
+    border-radius:999px;
+    background: rgba(255,77,141,.10);
+    border:1px solid rgba(255,77,141,.18);
+    color:#7a1438;
+    margin-bottom:10px;
+    font-weight:700;
+  }
+  .tag.blue{ background: rgba(109,94,252,.10); border-color: rgba(109,94,252,.18); color:#2a207a; }
+  .tag.green{ background: rgba(34,197,94,.10); border-color: rgba(34,197,94,.18); color:#0b4b25; }
+
+  .card h3{
+    margin:0 0 10px;
+    font-size:16px;
+    letter-spacing:.15px;
+  }
+  .card p{
+    margin:0;
+    color: var(--muted);
+    font-size:14px;
+    line-height:1.85;
+  }
+
+  .notes{
+    background: rgba(255,255,255,.82);
+    border:1px dashed rgba(27,27,34,.18);
+    border-radius: var(--radius);
+    box-shadow: 0 14px 35px rgba(27,27,34,.06);
+    padding:22px;
+    color: var(--muted);
+    font-size:14px;
+    line-height:1.95;
+  }
+
+  /* Portfolio */
+  .portfolio{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap:14px;
+    margin-top:14px;
+  }
+  .shot{
+    border-radius: 18px;
+    overflow:hidden;
+    border:1px solid rgba(27,27,34,.10);
+    background:#fff;
+    box-shadow: 0 14px 30px rgba(27,27,34,.08);
+  }
+  .shot .img{
+    height:170px;
+    background-size:cover;
+    background-position:center;
+  }
+  .shot .cap{
+    padding:12px 14px 14px;
+    font-size:13px;
+    color: var(--muted);
+    line-height:1.75;
+  }
+
+  /* FAQ */
+  details{
+    background: rgba(255,255,255,.86);
+    border:1px solid rgba(27,27,34,.10);
+    border-radius: var(--radius);
+    padding:14px 16px;
+    box-shadow: 0 12px 26px rgba(27,27,34,.06);
+  }
+  details summary{
+    cursor:pointer;
+    font-weight:900;
+  }
+  details p{
+    margin:12px 0 0;
+    color: var(--muted);
+    font-size:14px;
+    line-height:1.85;
+  }
+
+  /* Footer */
+  footer{
+    padding:56px 0 70px;
+    border-top:1px solid var(--line);
+    background: rgba(255,255,255,.55);
+  }
+  .foot{
+    display:grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap:16px;
+    align-items:start;
+  }
+  .contact{
+    background: rgba(255,255,255,.88);
+    border:1px solid rgba(27,27,34,.10);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding:22px;
+    font-size:14px;
+    color: var(--muted);
+  }
+  .contact p{ margin:8px 0; }
+  .fine{
+    margin:0;
+    color:#6b7280;
+    font-size:12px;
+    line-height:1.75;
+  }
+
+  @media (max-width: 980px){
+    .hero{ grid-template-columns: 1fr; }
+    .foot{ grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand"><span class="spark"></span> Ciara Devyn Hottle</div>
+    <div class="links">
+      <a href="#offerings">Offerings</a>
+      <a href="#studio">Studio Notes</a>
+      <a href="#portfolio">Examples</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap hero">
+    <div class="panel">
+      <div class="kicker">Independent Digital Studio • Web Development • Project-based Delivery</div>
+      <h1>Web pages with personality — and structure that makes sense.</h1>
+      <p class="lead">
+        This website represents my independent freelance work in web development and digital services.
+        I create modern informational websites, service pages, and online presence layouts for individuals
+        and small businesses who want a clear, polished, and approachable web page.
+      </p>
+      <p class="lead" style="margin-top:10px;">
+        I focus on the part many people underestimate: the “readability layer.” A website should guide a visitor
+        naturally—from what you do, to what’s included, to how to contact you—without confusion.
+        That’s why my work leans on structure, consistency, and clean design choices that still feel human.
+      </p>
+
+      <div class="cta">
+        <a class="btn primary" href="#contact">Start a Project</a>
+        <a class="btn" href="#offerings">See Offerings</a>
+        <a class="btn" href="#portfolio">View Examples</a>
+      </div>
+    </div>
+
+    <div class="panel hero-photo">
+      <div class="photo"></div>
+      <div class="photo-body">
+        <h2>What this studio is for</h2>
+        <p>
+          A calm, professional online presence—built for real-world use. Clear sections, responsive behavior,
+          and simple communication. Digital delivery only, project-by-project.
+        </p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="offerings">
+  <div class="wrap">
+    <div class="head">
+      <h2>Offerings</h2>
+      <p>
+        Practical digital services for building or improving a web presence. Each project is customized,
+        but the foundation stays the same: clarity, structure, and a professional presentation.
+      </p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="tag">Core build</div>
+        <h3>Informational Website Development</h3>
+        <p>
+          A clean website designed to explain services, present background information, and provide a simple way to contact.
+          Ideal for freelancers, service providers, and small organizations.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="tag blue">Focused</div>
+        <h3>Landing Pages & Service Pages</h3>
+        <p>
+          A dedicated page to highlight one offer, one service package, or one message—organized so visitors can read quickly,
+          understand what’s included, and reach out.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="tag green">Usability</div>
+        <h3>Responsive Layout & Content Structure</h3>
+        <p>
+          Mobile-first layout, readable typography, balanced spacing, and consistent sections. The goal is a page that feels
+          easy and obvious to navigate on any device.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="tag">Support</div>
+        <h3>Updates & Improvements</h3>
+        <p>
+          Content edits, layout refreshes, section reorganization, and small improvements to keep an existing page current
+          while maintaining a consistent style.
+        </p>
+      </div>
+    </div>
+
+    <div class="notes" style="margin-top:16px;">
+      <strong style="color:var(--ink);">Delivery clarity:</strong>
+      This is a digital service offering. Projects are completed remotely and delivered digitally on a project-by-project basis.
+      No physical goods are sold or shipped. Final deliverables may include website files and/or a deployed web page, depending
+      on the scope agreed in advance.
+    </div>
+  </div>
+</section>
+
+<section id="studio">
+  <div class="wrap">
+    <div class="head">
+      <h2>Studio Notes</h2>
+      <p>
+        A little more context (and a little “water”) — because clarity is also about making people feel comfortable
+        while they read a page.
+      </p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Why structure matters</h3>
+        <p>
+          Most websites fail for a simple reason: they make people work too hard. Visitors shouldn’t have to guess
+          what you do or where to click. A good page is like a guided conversation—introduction, offer, proof, and contact.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Design that stays readable</h3>
+        <p>
+          Trends come and go, but readability stays. I prefer design systems that feel modern without being loud:
+          soft contrast, calm spacing, and a layout that doesn’t overwhelm the message.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Practical delivery</h3>
+        <p>
+          The goal is a finished website that is easy to use and easy to maintain. Projects are handled with clear
+          deliverables and delivered digitally when complete.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Support over time</h3>
+        <p>
+          Many clients don’t need constant changes—just occasional updates. When you need to refresh text, add a section,
+          or adjust layout, updates can be handled as separate requests.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="wrap">
+    <div class="head">
+      <h2>Examples (style references)</h2>
+      <p>
+        Visual references that match clean, modern digital presentation. These images represent style inspiration,
+        not claims of specific client projects.
+      </p>
+    </div>
+
+    <div class="portfolio">
+      <div class="shot">
+        <div class="img" style="background-image:url('https://images.unsplash.com/photo-1515879218367-8466d910aaa4');"></div>
+        <div class="cap">Editorial layout vibe — clean, modern, and easy to scan.</div>
+      </div>
+      <div class="shot">
+        <div class="img" style="background-image:url('https://images.unsplash.com/photo-1507238691740-187a5b1d37b8');"></div>
+        <div class="cap">Service page style — simple navigation and strong section hierarchy.</div>
+      </div>
+      <div class="shot">
+        <div class="img" style="background-image:url('https://images.unsplash.com/photo-1522542550221-31fd19575a2d');"></div>
+        <div class="cap">Landing page reference — focused message + clear inquiry path.</div>
+      </div>
+      <div class="shot">
+        <div class="img" style="background-image:url('https://images.unsplash.com/photo-1507209696998-3c532be9b2b5');"></div>
+        <div class="cap">Clean digital aesthetic — calm, structured, and professional.</div>
+      </div>
+    </div>
+
+    <div class="notes" style="margin-top:14px;">
+      <strong style="color:var(--ink);">Note:</strong>
+      Examples are used as visual references for style and presentation only. Final deliverables are customized per project,
+      based on client scope and provided content.
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="head">
+      <h2>FAQ</h2>
+      <p>Quick answers about independent, project-based digital services.</p>
+    </div>
+
+    <div class="grid">
+      <details>
+        <summary>What do you provide?</summary>
+        <p>
+          Digital website services: informational websites, service pages, landing pages, and updates to existing pages.
+        </p>
+      </details>
+      <details>
+        <summary>How is work delivered?</summary>
+        <p>
+          Digitally. Completed work may be provided as website files and/or a deployed web page depending on scope.
+        </p>
+      </details>
+      <details>
+        <summary>Do you sell physical products?</summary>
+        <p>
+          No. This is a digital service offering only. No physical goods are sold or shipped.
+        </p>
+      </details>
+      <details>
+        <summary>Is your work remote?</summary>
+        <p>
+          Yes. Projects are completed remotely and delivered on a project-by-project basis with clear deliverables.
+        </p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap foot">
+    <div>
+      <h2 style="margin:0 0 10px; font-size:30px;">Contact</h2>
+      <p class="fine" style="margin:0 0 12px;">
+        Independent freelance web development and digital services. All work is delivered digitally on a project basis.
+        No physical goods are involved.
+      </p>
+      <p class="fine">
+        If you need a clear, modern website that explains services and makes it easy for visitors to contact you,
+        reach out using the details below.
+      </p>
+    </div>
+
+    <div class="contact">
+      <p><strong>Name:</strong> Ciara Devyn Hottle</p>
+      <p><strong>Email:</strong> ciara4tte@outlook.com</p>
+      <p><strong>Phone:</strong> 330-808-5778</p>
+      <p><strong>Address:</strong> 226 Deepwood Dr, Wadsworth, OH 44281</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
